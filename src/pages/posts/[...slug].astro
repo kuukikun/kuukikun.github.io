@@ -6,7 +6,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Tag from '../../components/Tag.astro';
 
 export const getStaticPaths = (async () => {
-  const posts = await getCollection('posts');
+  // 草稿（draft: true）只在本地 dev 预览，不进生产构建
+  const posts = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
